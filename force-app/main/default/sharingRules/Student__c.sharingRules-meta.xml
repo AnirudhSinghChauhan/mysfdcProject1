@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>new_Training_batch_of_SA</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>new Training batch of SA</label>
+        <sharedTo>
+            <group>s2_labs_new_batch</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Course_Opted__c</field>
+            <operation>equals</operation>
+            <value>salesforce admin</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

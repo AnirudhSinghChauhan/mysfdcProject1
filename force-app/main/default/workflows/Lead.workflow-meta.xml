@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <outboundMessages>
+        <fullName>Lead_First_And_Last_Name</fullName>
+        <apiVersion>68.0</apiVersion>
+        <endpointUrl>https://apexhoursfeb-dtw06q.5sc6y6-1.usa-e2.cloudhub.io/outbound</endpointUrl>
+        <fields>Country</fields>
+        <fields>Email</fields>
+        <fields>FirstName</fields>
+        <fields>Id</fields>
+        <fields>LastName</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>asc@s2labs.com</integrationUser>
+        <name>Lead First And Last Name</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <rules>
+        <fullName>Outbound On Lead</fullName>
+        <actions>
+            <name>Lead_First_And_Last_Name</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>true</active>
+        <booleanFilter>1</booleanFilter>
+        <criteriaItems>
+            <field>Lead.LastName</field>
+            <operation>notEqual</operation>
+            <value>null</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

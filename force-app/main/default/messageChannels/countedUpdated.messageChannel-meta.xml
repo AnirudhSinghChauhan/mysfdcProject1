@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Message Channel to Pass CountValue</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>This operator field type of manipulation</description>
+        <fieldName>operator</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>This Number For Manipulation</description>
+        <fieldName>Constant</fieldName>
+    </lightningMessageFields>
+    <masterLabel>CountedUdated</masterLabel>
+</LightningMessageChannel>
