@@ -15,8 +15,9 @@ public class UpdateAccounts {
                 acc.Id = con.Account.Id;
                 acc.Active__c = 'Yes';
                 acc.Rating = 'Hot';
+                system.debug("account rating" + acc.rating);
 
-                accToBeUpdated.add(acc);
+                 accToBeUpdated.add(acc);
                 accIdSet.add(con.Account.Id);
             }
         }
