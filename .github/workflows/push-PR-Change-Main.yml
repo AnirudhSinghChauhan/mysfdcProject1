@@ -74,11 +74,11 @@ jobs:
             
             - name: "Populate auth file with SFDX_URL secret of integration org"
               run: |
-                  echo ${{ secrets.SFDX_INTEGRATION_URL }} > ./SFDX_INTEGRATION_URL.txt
+                  echo ${{ secrets.Sfdx Auth Url }} > ./Sfdx Auth Url.txt
 
             # Authenticate to org using the URL stored in the text file
             - name: "Authenticate to Integration Org"
-              run: sf org login sfdx-url -f ./SFDX_INTEGRATION_URL.txt -s -a integration
+              run: sf org auth show-sfdx-auth-url -f ./Sfdx Auth Url.txt -s -a integration
 
             # We use SFDX Git Delta to create a directory with only the metadata that has changed.
             # this allows us to deploy only those changes, as opposed to deploying the entire branch.
