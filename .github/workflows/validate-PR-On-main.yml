@@ -72,10 +72,10 @@ jobs:
 
       - name: "Populate auth file with SFDX_URL secret of integration org"
         run: |
-          echo ${{ secrets.Sfdx Auth Url }} > ./Sfdx Auth Url.txt
+          echo ${{ secrets.SFDX_INTEGRATION_URL }} > ./SFDX_INTEGRATION_URL.txt
 
       - name: "Authenticate to Integration Org"
-        run: sf org auth show-sfdx-auth-url -f ./Sfdx Auth Url.txt -s -a integration
+        run: sf org login sfdx-url -f ./SFDX_INTEGRATION_URL.txt -s -a integration
 
       - name: "Create delta packages for new, modified or deleted metadata"
         run: |
