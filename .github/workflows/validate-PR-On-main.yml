@@ -86,6 +86,8 @@ jobs:
         run: |
           echo "Scanning for debug logs in the codebase..."
           if grep -r "System.debug" changed-sources/force-app/ 2>/dev/null; then
+
+          
             echo "Warning: Debug logs found in the codebase!"
             exit 1
           else
@@ -97,7 +99,11 @@ jobs:
         if: ${{ env.APEX_TESTS != 'all' }}
         run: |
           echo ${{ env.APEX_TESTS }}
-          sf project deploy start --source-dir "changed-sources/force-app" --dry-run --test-level RunSpecifiedTests --tests ${{ env.APEX_TESTS }} --json
+          if [ -z "${{ env.APEX_TESTS }}" ]; then
+            sf project deploy start --source-dir "changed-sources/force-app" --dry-run --test-level NoTestRun --json
+          else
+            sf project deploy start --source-dir "changed-sources/force-app" --dry-run --test-level RunSpecifiedTests --tests ${{ env.APEX_TESTS }} --json
+          fi
           
       # - name: "Check-only deploy delta changes - run all tests"
       #   if: ${{ env.APEX_TESTS == 'all' }}
