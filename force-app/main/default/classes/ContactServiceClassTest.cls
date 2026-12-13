@@ -7,6 +7,8 @@ private class ContactServiceClassTest {
         LastName = 'Dannis Test'
     );
 
+    insert thisContact;
+
     String thisContactName = ContactServiceClass.getContactName(thisContact.id);
     System.Assert.isTrue(thisContactName == 'Dannis Test');
    }
