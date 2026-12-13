@@ -12,5 +12,5 @@ private class ContactServiceClassTest {
     String thisContactName = ContactServiceClass.getContactName(thisContact.id);
     System.Assert.isTrue(thisContactName == 'Dannis Test');
    }
-   //
+   
 }
