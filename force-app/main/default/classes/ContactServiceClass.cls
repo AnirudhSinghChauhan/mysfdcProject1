@@ -3,8 +3,7 @@ public with sharing class ContactServiceClass {
         String name = [Select Id,Name from Contact Where id = :id Limit 1].Name;
         
           //           
-        //
-
+        
 
         return name;
     }
